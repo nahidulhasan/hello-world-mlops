@@ -1,28 +1,68 @@
 # Hello-World MLOps
 
-This repository demonstrates a tiny reproducible MLOps flow:
-1. Train a small model (`train.py`) — writes `artifacts/model.pkl` and `artifacts/metrics.json`
-2. Run predictions from the command line with `run_model.py --input "[5.1,3.5,1.4,0.2]"`
-3. Start a minimal Flask app with `python src/app.py` that serves `/predict`
-4. Build a Docker image with `docker build -t hello-mlops .`
-5. CI trains the model and uploads artifacts
+A minimal MLOps pipeline demonstrating model training, CLI predictions, API serving, and Docker deployment.
 
-## Quick start (local)
-1. Create and activate a venv (example using python 3.13 or 3.11):
-    python -m venv .venv
-    source .venv/bin/activate
+## Features
 
-2. Install dependencies:
-    pip install --upgrade pip setuptools wheel
-    pip install -r requirements.txt
+- Train and persist ML models
+- Command-line predictions
+- REST API with Flask
+- Docker containerization
+- CI/CD automation
 
-3. Train the model:
-    python train.py
+## Quick Start
 
-4. Run a single prediction from CLI:
-    python run_model.py --input "[5.1, 3.5, 1.4, 0.2]"
+### Local Setup
 
-5. Start the API:
-    python src/app.py
-   Then test:
-    curl -X POST "http://127.0.0.1:5000/predict" -H "Content-Type: application/json" -d '{"features":[5.1,3.5,1.4,0.2]}'
+```bash
+# Create virtual environment
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+
+# Install dependencies
+pip install --upgrade pip setuptools wheel
+pip install -r requirements.txt
+
+# Train model
+python train.py
+
+# CLI prediction
+python run_model.py --input "[5.1, 3.5, 1.4, 0.2]"
+
+# Start API
+python src/app.py
+```
+
+### Test API
+
+```bash
+curl -X POST "http://127.0.0.1:5000/predict" \
+  -H "Content-Type: application/json" \
+  -d '{"features":[5.1, 3.5, 1.4, 0.2]}'
+```
+
+## Docker
+
+```bash
+# Build
+docker build -t hello-mlops .
+
+# Run
+docker run -p 5000:5000 hello-mlops
+```
+
+## Project Structure
+
+```
+├── artifacts/          # Model and metrics
+├── src/
+│   └── app.py         # Flask API
+├── train.py           # Training script
+├── run_model.py       # CLI tool
+├── requirements.txt
+└── Dockerfile
+```
+
+## License
+
+MIT
